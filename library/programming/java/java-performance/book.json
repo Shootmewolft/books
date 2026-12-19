@@ -1,10 +1,10 @@
 {
   "$schema": "../../../../schema/book.schema.json",
   "slug": "java-performance",
-  "title": "[Java Performance",
-  "subtitle": null,
+  "title": "Java Performance",
+  "subtitle": "The Definitive Guide",
   "authors": [
-    "The Definitive Guide]"
+    "Scott Oaks"
   ],
   "year": null,
   "edition": null,

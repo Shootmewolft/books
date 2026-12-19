@@ -146,9 +146,9 @@ Content shapes: `book` (131) · `guide` (19) · `reference` (1).
 
 | Title | Author | Year | Formats | Languages |
 |---|---|:---:|:---:|:---:|
-| [[Java Performance](library/programming/java/java-performance) | The Definitive Guide] | — | pdf | en |
 | [Introduction to Java Programming and Data Structures](library/programming/java/introduction-to-java-programming-and-data-structures-11e) *(11e)* | Y. Daniel Liang | 2017 | pdf | en |
 | [Introduction to Java Programming and Data Structures](library/programming/java/introduction-to-java-programming-and-data-structures-12e) *(12e)* | Y. Daniel Liang | 2019 | pdf | en |
+| [Java Performance](library/programming/java/java-performance) | Scott Oaks | — | pdf | en |
 
 </details>
 
