@@ -10,6 +10,12 @@ import { isLocale, LOCALES } from '@/i18n/config';
 import { getMessages } from '@/i18n/get-messages';
 import { GITHUB_PROFILE_URL } from '@/modules/repository/constants/repository';
 import { buildAlternates } from '@/seo/build-alternates';
+import {
+  alternateOpenGraphLocales,
+  OPEN_GRAPH_TYPE,
+  openGraphLocale,
+  TWITTER_CARD,
+} from '@/seo/open-graph';
 
 import type { LocaleLayoutProps } from '../route-props';
 
@@ -77,16 +83,16 @@ export async function generateMetadata(props: LocaleLayoutProps): Promise<Metada
       },
     },
     openGraph: {
-      type: 'website',
+      type: OPEN_GRAPH_TYPE.WEBSITE,
       siteName: SITE_NAME,
       title: SITE_NAME,
       description: messages.meta.description,
       url: `${SITE_URL}/${lang}`,
-      locale: lang === 'es' ? 'es_ES' : 'en_US',
-      alternateLocale: lang === 'es' ? ['en_US'] : ['es_ES'],
+      locale: openGraphLocale(lang),
+      alternateLocale: alternateOpenGraphLocales(lang),
     },
     twitter: {
-      card: 'summary_large_image',
+      card: TWITTER_CARD.SUMMARY_LARGE_IMAGE,
       title: SITE_NAME,
       description: messages.meta.description,
     },

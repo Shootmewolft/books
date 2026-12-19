@@ -1,5 +1,6 @@
 import { ImageResponse } from 'next/og';
 import { SITE_NAME } from '@/constants/site-name';
+import { LOCALES } from '@/i18n/config';
 import { getCatalogue } from '@/modules/catalogue/services/get-catalogue';
 
 export const alt = SITE_NAME;
@@ -21,6 +22,10 @@ const CATEGORY_COLORS: Record<string, string> = {
 const SPINE_COUNT = 46;
 const MAX_SPINE_HEIGHT = 150;
 const MIN_SPINE_HEIGHT = 45;
+
+export function generateStaticParams(): Array<{ lang: string }> {
+  return LOCALES.map((lang) => ({ lang }));
+}
 
 export default async function Image() {
   const { books, stats } = await getCatalogue();

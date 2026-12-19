@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, ResolvingMetadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
@@ -8,6 +8,7 @@ import { BookGrid } from '@/components/book-grid';
 import { BookMetaList } from '@/components/book-meta-list';
 import { JsonLd } from '@/components/json-ld';
 import { TagList } from '@/components/tag-list';
+import { SITE_NAME } from '@/constants/site-name';
 import { SITE_URL } from '@/constants/site-url';
 import { isLocale, LOCALES } from '@/i18n/config';
 import { getMessages } from '@/i18n/get-messages';
@@ -16,6 +17,12 @@ import { getRelatedBooks } from '@/modules/catalogue/domain/get-related-books';
 import { getBookByPath } from '@/modules/catalogue/services/get-book-by-path';
 import { getCatalogue } from '@/modules/catalogue/services/get-catalogue';
 import { buildAlternates } from '@/seo/build-alternates';
+import {
+  alternateOpenGraphLocales,
+  OPEN_GRAPH_TYPE,
+  openGraphLocale,
+  TWITTER_CARD,
+} from '@/seo/open-graph';
 
 import type { BookPageProps } from '../../../route-props';
 
@@ -25,17 +32,40 @@ export async function generateStaticParams(): Promise<Array<{ lang: string; path
   return LOCALES.flatMap((lang) => books.map((book) => ({ lang, path: book.path.split('/') })));
 }
 
-export async function generateMetadata(props: BookPageProps): Promise<Metadata> {
+export async function generateMetadata(
+  props: BookPageProps,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const { lang, path } = await props.params;
   if (!isLocale(lang)) return {};
 
   const book = await getBookByPath(path.join('/'));
   if (book === null) return {};
 
+  const sharedImages = (await parent).openGraph?.images ?? [];
+  const bookPath = `/book/${path.join('/')}`;
+  const description = book.subtitle ?? `${book.title} — ${book.authors.join(', ')}`;
+
   return {
-    alternates: buildAlternates(lang, `/book/${path.join('/')}`),
+    alternates: buildAlternates(lang, bookPath),
     title: book.title,
-    description: book.subtitle ?? `${book.title} — ${book.authors.join(', ')}`,
+    description,
+    openGraph: {
+      type: OPEN_GRAPH_TYPE.BOOK,
+      siteName: SITE_NAME,
+      title: book.title,
+      description,
+      url: `${SITE_URL}/${lang}${bookPath}`,
+      locale: openGraphLocale(lang),
+      alternateLocale: alternateOpenGraphLocales(lang),
+      images: sharedImages,
+    },
+    twitter: {
+      card: TWITTER_CARD.SUMMARY_LARGE_IMAGE,
+      title: book.title,
+      description,
+      images: sharedImages,
+    },
   };
 }
 
