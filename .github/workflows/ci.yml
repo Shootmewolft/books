@@ -21,23 +21,24 @@ jobs:
           # Book PDFs are large; CI never needs their history.
           fetch-depth: 1
 
-      - uses: pnpm/action-setup@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
 
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
-          cache: pnpm
 
-      - run: pnpm install --frozen-lockfile
+      - run: bun install --frozen-lockfile
 
       - name: Biome
-        run: pnpm lint
+        run: bun run lint
 
       - name: Typecheck
-        run: pnpm typecheck
+        run: bun run typecheck
 
       - name: Build reader
-        run: pnpm build
+        run: bun run build
 
   library:
     name: Validate library
@@ -47,25 +48,26 @@ jobs:
         with:
           fetch-depth: 1
 
-      - uses: pnpm/action-setup@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
 
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
-          cache: pnpm
 
-      - run: pnpm install --frozen-lockfile
+      - run: bun install --frozen-lockfile
 
       # Schema, taxonomy, slug/edition rules, file existence, size limits, and
       # cross-library md5 duplicate detection.
       - name: Validate every book
-        run: node tools/library/validate.ts --no-binaries
+        run: bun tools/library/validate.ts --no-binaries
 
       # The catalogue in README.md is generated. If it drifts from the library,
       # the README starts lying — which is exactly how the previous one ended up
       # advertising books that did not exist.
       - name: README is up to date
-        run: node tools/library/readme.ts --check
+        run: bun tools/library/readme.ts --check
 
   submission:
     name: Check book submission

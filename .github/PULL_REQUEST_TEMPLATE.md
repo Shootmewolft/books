@@ -1,5 +1,5 @@
 <!--
-  Adding a book? Run `pnpm check` first — it runs exactly what CI runs.
+  Adding a book? Run `bun run check` first — it runs exactly what CI runs.
   Changing code only? Delete the book section below.
 -->
 
@@ -15,12 +15,12 @@
 - [ ] Tags already exist in `TAGS`, or are added in this same PR
 - [ ] A later edition of an existing book uses a `-Ne` slug suffix
 - [ ] A translation of an existing book was added to that book's directory, not a new one
-- [ ] `pnpm library:covers` run
-- [ ] `pnpm library:readme` run
-- [ ] `pnpm library:validate` passes
+- [ ] `bun run library:covers` run
+- [ ] `bun run library:readme` run
+- [ ] `bun run library:validate` passes
 - [ ] Not leaked, pre-release, or embargoed material
 
 ## Code changes
 
-- [ ] `pnpm lint` passes
+- [ ] `bun run lint` passes
 - [ ] Conventional commit messages

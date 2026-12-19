@@ -7,7 +7,7 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["**", "!**/.next", "!**/node_modules", "!library", "!pnpm-lock.yaml", "!**/*.svg"]
+    "includes": ["**", "!**/.next", "!**/node_modules", "!library", "!bun.lock", "!**/*.svg"]
   },
   "formatter": {
     "enabled": true,

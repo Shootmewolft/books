@@ -85,8 +85,8 @@ Content shapes: `book` (131) · `guide` (19) · `reference` (1).
 
 | Title | Author | Year | Formats | Languages |
 |---|---|:---:|:---:|:---:|
-| [Computer Networking](library/foundations/networking/computer-networking) | Kurose et al. | 2021 | pdf | en |
 | [Computer Networking](library/foundations/networking/computer-networking-7e) *(7e)* | James F. Kurose | 2020 | pdf | en |
+| [Computer Networking](library/foundations/networking/computer-networking) | Kurose et al. | 2021 | pdf | en |
 | [Mastering MQTT](library/foundations/networking/mastering-mqtt) `guide` | yangxiaojuan | — | pdf | en |
 | [MQTT Essentials - A Lightweight IoT Protocol](library/foundations/networking/mqtt-essentials-a-lightweight-iot-protocol) | Gaston C. Hillar | 2017 | pdf | en |
 | [Network Programmability and Automation](library/foundations/networking/network-programmability-and-automation) | Jason Edelman et al. | 2018 | pdf | en |
@@ -105,8 +105,8 @@ Content shapes: `book` (131) · `guide` (19) · `reference` (1).
 | [Concurrent Programming in Java](library/foundations/concurrency/concurrent-programming-in-java) | Doug Lea | — | pdf | en |
 | [Java Threads](library/foundations/concurrency/java-threads-3e) *(3e)* | Scott Oaks & Henry Wong | 2004 | pdf | en |
 | [Mastering Concurrency Programming with Java 9](library/foundations/concurrency/mastering-concurrency-programming-with-java-9) | Javier Fernandez Gonzalez | 2020 | pdf | en |
-| [The Art of Multiprocessor Programming](library/foundations/concurrency/the-art-of-multiprocessor-programming) | Maurice Herlihy & Nir Shavit | 2012 | pdf | en |
 | [The Art of Multiprocessor Programming](library/foundations/concurrency/the-art-of-multiprocessor-programming-2e) *(2e)* | Maurice Herlihy & Nir Shavit | 2021 | pdf | en |
+| [The Art of Multiprocessor Programming](library/foundations/concurrency/the-art-of-multiprocessor-programming) | Maurice Herlihy & Nir Shavit | 2012 | pdf | en |
 
 </details>
 
@@ -136,8 +136,8 @@ Content shapes: `book` (131) · `guide` (19) · `reference` (1).
 | [Agile Principles, Patterns, and Practices in C#](library/programming/design-patterns/agile-principles-patterns-and-practices-in-c) | Robert C. Martin & Micah Martin | — | pdf | en |
 | [Design Patterns](library/programming/design-patterns/design-patterns) | Erich Gamma et al. | — | pdf | en |
 | [Dive Into Design Patterns](library/programming/design-patterns/dive-into-design-patterns) | Alexander Shvets | — | pdf | en |
-| [Head First Design Patterns](library/programming/design-patterns/head-first-design-patterns) | Eric Freeman & Elisabeth Robson | 2004 | pdf | en |
 | [Head First Design Patterns](library/programming/design-patterns/head-first-design-patterns-2e) *(2e)* | Eric Freeman & Elisabeth Robson | 2020 | pdf | en |
+| [Head First Design Patterns](library/programming/design-patterns/head-first-design-patterns) | Eric Freeman & Elisabeth Robson | 2004 | pdf | en |
 
 </details>
 
@@ -296,8 +296,8 @@ Content shapes: `book` (131) · `guide` (19) · `reference` (1).
 
 | Title | Author | Year | Formats | Languages |
 |---|---|:---:|:---:|:---:|
-| [Beginning Database Design Solutions](library/data/modeling/beginning-database-design-solutions) | Rod Stephens | 2009 | pdf | en |
 | [Beginning Database Design Solutions](library/data/modeling/beginning-database-design-solutions-2e) *(2e)* | Rod Stephens | 2023 | pdf | en |
+| [Beginning Database Design Solutions](library/data/modeling/beginning-database-design-solutions) | Rod Stephens | 2009 | pdf | en |
 | [Data Modeling with Snowflake](library/data/modeling/data-modeling-with-snowflake) | Serge Gershkovich | — | pdf | en |
 | [Database design for mere mortals](library/data/modeling/database-design-for-mere-mortals-2e) *(2e)* | Michael James Hernandez | — | pdf | en |
 | [Database Design for Mere Mortals](library/data/modeling/database-design-for-mere-mortals-3e) *(3e)* | Michael J. Hernandez | 2013 | pdf | en |
@@ -414,8 +414,8 @@ Content shapes: `book` (131) · `guide` (19) · `reference` (1).
 |---|---|:---:|:---:|:---:|
 | [Cloud Native DevOps with Kubernetes](library/platform/kubernetes/cloud-native-devops-with-kubernetes-2e) *(2e)* | John Arundel & Justin Domingus | 2022 | pdf | en |
 | [Kubernetes Best Practices](library/platform/kubernetes/kubernetes-best-practices-2e) *(2e)* | Brendan Burns et al. | 2023 | epub | en |
-| [Kubernetes in Action](library/platform/kubernetes/kubernetes-in-action) | Marko Lukša | 2018 | epub | en |
 | [Kubernetes in Action](library/platform/kubernetes/kubernetes-in-action-2e) *(2e)* | Marko Lukša | 2023 | epub | en |
+| [Kubernetes in Action](library/platform/kubernetes/kubernetes-in-action) | Marko Lukša | 2018 | epub | en |
 | [Kubernetes Patterns](library/platform/kubernetes/kubernetes-patterns) | Bilgin Ibryam & Roland Huss | — | pdf | en |
 
 </details>
@@ -511,8 +511,8 @@ Content shapes: `book` (131) · `guide` (19) · `reference` (1).
 | [Modern Software Engineering](library/craft/engineering-practice/modern-software-engineering) | David Farley | 2021 | pdf | en |
 | [Software Engineering at Google](library/craft/engineering-practice/software-engineering-at-google) | Titus Winters et al. | 2020 | pdf | en |
 | [The Effective Engineer](library/craft/engineering-practice/the-effective-engineer) | Edmond Lau | 2015 | epub, pdf | en |
-| [The Pragmatic Programmer](library/craft/engineering-practice/the-pragmatic-programmer) | Andrew Hunt & David Thomas | 1999 | pdf | en |
 | [The Pragmatic Programmer](library/craft/engineering-practice/the-pragmatic-programmer-2e) *(2e)* | David Thomas & Andrew Hunt | 2019 | pdf | en |
+| [The Pragmatic Programmer](library/craft/engineering-practice/the-pragmatic-programmer) | Andrew Hunt & David Thomas | 1999 | pdf | en |
 
 </details>
 
@@ -577,18 +577,18 @@ Content shapes: `book` (131) · `guide` (19) · `reference` (1).
 ## Running the reader
 
 ```bash
-pnpm install
-pnpm dev
+bun install
+bun run dev
 ```
 
 | Command | What it does |
 |---|---|
-| `pnpm dev` | Start the reader in development |
-| `pnpm build` | Production build |
-| `pnpm lint` | Biome lint + format check |
-| `pnpm library:validate` | Validate every book against the schema |
-| `pnpm library:covers` | Extract missing covers from page 1 |
-| `pnpm library:readme` | Regenerate this file |
+| `bun run dev` | Start the reader in development |
+| `bun run build` | Production build |
+| `bun run lint` | Biome lint + format check |
+| `bun run library:validate` | Validate every book against the schema |
+| `bun run library:covers` | Extract missing covers from page 1 |
+| `bun run library:readme` | Regenerate this file |
 
 ---
 
@@ -602,6 +602,6 @@ submission fails before review rather than after.
 
 <div align="center">
 
-<sub>This file is generated by `pnpm library:readme`. Do not edit it by hand.</sub>
+<sub>This file is generated by `bun run library:readme`. Do not edit it by hand.</sub>
 
 </div>

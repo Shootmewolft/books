@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 
 import { createReadStream } from 'node:fs';
 import { readdir, stat } from 'node:fs/promises';
@@ -37,7 +37,7 @@ function requireEnv(name: string): string {
     console.error(`\n  Missing: ${missing.join(', ')}`);
     console.error(`  Looked for them in the environment and in ${join(ROOT, '.env')}`);
     console.error('\n  The .env must sit at the repository root, not in apps/web.');
-    console.error('  Run this from the root: pnpm library:upload\n');
+    console.error('  Run this from the root: bun run library:upload\n');
     process.exit(1);
   }
   return value;

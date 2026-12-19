@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 
 import { access, copyFile, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { basename, extname, join } from 'node:path';
@@ -17,7 +17,7 @@ const KINDS: readonly Kind[] = ['book', 'guide', 'reference'];
 const USAGE = `
 Add a book to the library.
 
-  pnpm library:add <file> --category <c> --subcategory <s> [options]
+  bun run library:add <file> --category <c> --subcategory <s> [options]
 
 Required
   --category      category slug from taxonomy.ts
@@ -37,10 +37,10 @@ Optional
   --move          move the source file instead of copying it
 
 Examples
-  pnpm library:add ~/ddd.pdf --category architecture \\
+  bun run library:add ~/ddd.pdf --category architecture \\
     --subcategory domain-driven-design --tags ddd,oop
 
-  pnpm library:add ~/ddd-es.pdf --into domain-driven-design --lang es
+  bun run library:add ~/ddd-es.pdf --into domain-driven-design --lang es
 `;
 
 interface Options {
@@ -211,9 +211,9 @@ async function main(): Promise<void> {
   console.info(`\n  Added ${book.title}`);
   console.info(`  ${directory.replace(`${ROOT}/`, '')}/${fileName}\n`);
   console.info('  Next:');
-  console.info('    pnpm library:covers     extract the cover from page 1');
-  console.info('    pnpm library:validate   check it against the schema');
-  console.info('    pnpm library:readme     regenerate the catalogue\n');
+  console.info('    bun run library:covers     extract the cover from page 1');
+  console.info('    bun run library:validate   check it against the schema');
+  console.info('    bun run library:readme     regenerate the catalogue\n');
 
   if (book.year === null) console.info('  Note: no year detected — add one with --year.');
   if (book.authors.length === 0)

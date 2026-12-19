@@ -6,24 +6,27 @@
   "description": "Library — a curated library of software engineering books with a built-in reader.",
   "author": "Shoot (https://github.com/shootmewolft)",
   "license": "MIT",
-  "packageManager": "pnpm@11.3.0",
+  "packageManager": "bun@1.4.0",
+  "workspaces": [
+    "apps/*"
+  ],
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "dev": "pnpm --filter @library/web dev",
-    "build": "pnpm --filter @library/web build",
-    "start": "pnpm --filter @library/web start",
+    "dev": "bun run --filter @library/web dev",
+    "build": "bun run --filter @library/web build",
+    "start": "bun run --filter @library/web start",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "format": "biome format --write .",
-    "library:add": "node tools/library/add.ts",
-    "library:validate": "node tools/library/validate.ts",
-    "library:covers": "node tools/library/covers.ts",
-    "library:readme": "node tools/library/readme.ts",
-    "check": "pnpm lint && pnpm typecheck && pnpm library:validate",
-    "typecheck": "tsc -p tools/tsconfig.json && pnpm --filter @library/web typecheck",
-    "library:upload": "node --env-file-if-exists=.env tools/library/upload.ts"
+    "library:add": "bun tools/library/add.ts",
+    "library:validate": "bun tools/library/validate.ts",
+    "library:covers": "bun tools/library/covers.ts",
+    "library:readme": "bun tools/library/readme.ts",
+    "check": "bun run lint && bun run typecheck && bun run library:validate",
+    "typecheck": "tsc -p tools/tsconfig.json && bun run --filter @library/web typecheck",
+    "library:upload": "bun tools/library/upload.ts"
   },
   "devDependencies": {
     "@aws-sdk/client-s3": "^3.1104.0",

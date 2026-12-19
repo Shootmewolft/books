@@ -14,7 +14,7 @@ structure; it cannot enforce judgement about what belongs here.
 One command does the work:
 
 ```bash
-pnpm library:add ~/Downloads/ddd.pdf \
+bun run library:add ~/Downloads/ddd.pdf \
   --category architecture \
   --subcategory domain-driven-design \
   --tags ddd,oop
@@ -25,12 +25,12 @@ derives the slug, creates the directory, renames the file to `en.pdf`, and
 writes `book.json`. Then:
 
 ```bash
-pnpm library:covers     # extract the cover from page 1
-pnpm library:validate   # check it against the schema
-pnpm library:readme     # regenerate the catalogue in README.md
+bun run library:covers     # extract the cover from page 1
+bun run library:validate   # check it against the schema
+bun run library:readme     # regenerate the catalogue in README.md
 ```
 
-Open the pull request once `pnpm check` passes.
+Open the pull request once `bun run check` passes.
 
 ### Options
 
@@ -58,7 +58,7 @@ A translation of a book that is **already here** is not a new book. Point it
 at the existing slug:
 
 ```bash
-pnpm library:add ~/Downloads/ddd-es.pdf --into domain-driven-design --lang es
+bun run library:add ~/Downloads/ddd-es.pdf --into domain-driven-design --lang es
 ```
 
 That produces:
@@ -130,7 +130,7 @@ in the same pull request as the book that justifies it.
 | File above 50 MB | warning |
 | Missing author or year | warning |
 
-Run `pnpm check` locally to see exactly what CI sees.
+Run `bun run check` locally to see exactly what CI sees.
 
 ---
 
@@ -142,10 +142,10 @@ build step. Node 24 strips the types natively.
 Biome handles lint and formatting. There is no separate ESLint or Prettier.
 
 ```bash
-pnpm lint         # check
-pnpm lint:fix     # fix
-pnpm typecheck    # tools + web
-pnpm check        # everything CI runs
+bun run lint         # check
+bun run lint:fix     # fix
+bun run typecheck    # tools + web
+bun run check        # everything CI runs
 ```
 
 Two conventions apply throughout:

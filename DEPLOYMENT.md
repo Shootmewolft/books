@@ -1,10 +1,10 @@
 # Deployment
 
-The site runs on Vercel. The books live in Cloudflare R2.
+The site runs on AWS Amplify. The books live in Cloudflare R2.
 
 ## Why they are separate
 
-The first deploy failed with `ENOSPC`: the build container ran out of disk
+The first deploy, back when the site ran on Vercel, failed with `ENOSPC`: the build container ran out of disk
 against a 1.27 GB `.git` pack, caused by committing 1.5 GB of PDFs.
 
 Disk was not the real problem. The build output contained **zero PDFs** — Next
@@ -63,8 +63,8 @@ scoped to the `library` bucket only.
 ### 4. Configure `.env`
 
 The file goes at the **repository root**, next to `package.json` — not in
-`apps/web`. `pnpm library:upload` loads it with Node's `--env-file-if-exists`,
-which resolves relative to where pnpm runs, so run the command from the root.
+`apps/web`. `bun run library:upload` relies on Bun loading `.env` from the directory it
+runs in, so run the command from the root.
 
 ```bash
 cp .env.example .env
@@ -83,19 +83,19 @@ R2_SECRET_ACCESS_KEY=
 R2_BUCKET=library
 ```
 
-The `R2_*` values are used **only** by `pnpm library:upload`, which runs from
-your machine. They never go to Vercel — the deployed site only redirects to
+The `R2_*` values are used **only** by `bun run library:upload`, which runs from
+your machine. They never go to Amplify — the deployed site only redirects to
 public URLs and never calls the R2 API.
 
 Note that the reader does not read this file. Next loads env files from
 `apps/web`, not from the root, and it does not need to: locally every variable
 has a working default (`LIBRARY_CDN_URL` unset means serve from disk), and in
-production Vercel supplies them. The root `.env` exists for the tooling.
+production Amplify supplies them. The root `.env` exists for the tooling.
 
 ### 5. Upload the library
 
 ```bash
-pnpm library:upload
+bun run library:upload
 ```
 
 About 1.5 GB across 158 files plus covers. Multipart upload above 8 MB, four
@@ -105,7 +105,7 @@ safe to re-run after adding a book. `--force` overwrites.
 ### 6. Purge the binaries from git history
 
 `.gitignore` only stops *future* commits. The 1.27 GB is already in history and
-every clone still pays for it, Vercel's included. This is the step that
+every clone still pays for it, the build container's included. This is the step that
 actually fixes the `ENOSPC`.
 
 **This rewrites history and needs a force push. Back up first.**
@@ -135,9 +135,15 @@ ls library/architecture/fundamentals/clean-architecture/   # files still on disk
 `git filter-repo` only rewrites history. The book files stay in your working
 directory; they are simply no longer tracked.
 
-### 7. Configure Vercel
+### 7. Configure Amplify
 
-**Project → Settings → Environment Variables**:
+The build settings are versioned in `apps/web/amplify.jsonc`: dependencies are
+installed with `bun install --frozen-lockfile` and the site is built with the
+Amplify Next.js adapter into `.amplify`. Point the Amplify app at `apps/web` as
+its root directory.
+
+Environment variables are not part of `amplify.jsonc`. Set them on the Amplify
+app:
 
 | Variable | Value |
 |---|---|
@@ -158,7 +164,7 @@ browser → /api/file/architecture/fundamentals/clean-architecture/en.pdf
 ```
 
 The redirect is deliberate. Proxying the bytes through the route handler would
-bill every megabyte as Vercel bandwidth. Redirecting means the file goes
+bill every megabyte as hosting bandwidth. Redirecting means the file goes
 straight from R2 to the reader, and R2 charges nothing for egress.
 
 Range requests survive the redirect: the browser follows it and negotiates
@@ -174,11 +180,11 @@ single branch is the only difference between environments.
 ## Adding a book after the migration
 
 ```bash
-pnpm library:add ~/Downloads/book.pdf --category data --subcategory kafka
-pnpm library:covers
-pnpm library:validate
-pnpm library:readme
-pnpm library:upload
+bun run library:add ~/Downloads/book.pdf --category data --subcategory kafka
+bun run library:covers
+bun run library:validate
+bun run library:readme
+bun run library:upload
 git add library tools README.md && git commit -m "feat(library): add ..."
 git push
 ```
@@ -192,7 +198,7 @@ Only metadata reaches git. The binary goes to R2.
 With the binaries out of the repository, CI has no files to hash:
 
 ```bash
-node tools/library/validate.ts --no-binaries
+bun tools/library/validate.ts --no-binaries
 ```
 
 Still enforced: schema, slugs, taxonomy paths, edition suffixes, tag
@@ -200,5 +206,5 @@ vocabulary, filename convention, size limits from the declared `bytes`, and
 duplicate detection across declared md5 values.
 
 No longer verifiable in CI: that a file's real bytes match its declared size
-and hash. That runs locally on the full `pnpm library:validate`, which is what
+and hash. That runs locally on the full `bun run library:validate`, which is what
 you run before uploading.

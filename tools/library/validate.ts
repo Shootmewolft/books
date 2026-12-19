@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { join, relative } from 'node:path';
@@ -193,7 +193,7 @@ async function main(): Promise<void> {
   for (const orphan of orphans) {
     error(
       `library/${orphan}`,
-      'book file is not declared by any book.json — run: pnpm library:add',
+      'book file is not declared by any book.json — run: bun run library:add',
     );
   }
 

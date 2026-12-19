@@ -24,4 +24,4 @@
 *.yaml text eol=lf
 
 # Keep generated/vendored files out of language statistics and diff noise.
-pnpm-lock.yaml -diff linguist-generated
+bun.lock -diff linguist-generated
