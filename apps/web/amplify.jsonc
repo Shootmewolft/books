@@ -2,7 +2,7 @@
   "name": "books",
   "deploy": {
     "install": "bun install --frozen-lockfile",
-    "build": "bunx @aws-amplifygen3/adapter-nextjs build",
+    "build": "rm -rf .next && bunx @aws-amplifygen3/adapter-nextjs build",
     "output_directory": ".amplify"
   },
   "env": {
