@@ -140,7 +140,10 @@ async function build(): Promise<string> {
     for (const subcategory of category.subcategories) {
       const inSubcategory = inCategory
         .filter((book) => book.data.subcategory === subcategory.slug)
-        .sort((a, b) => a.data.title.localeCompare(b.data.title));
+        .sort(
+          (a, b) =>
+            a.data.title.localeCompare(b.data.title) || a.directory.localeCompare(b.directory),
+        );
       if (inSubcategory.length === 0) continue;
 
       lines.push(`<details>`);
