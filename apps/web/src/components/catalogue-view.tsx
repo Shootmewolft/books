@@ -7,24 +7,41 @@ import { SearchField } from '@/components/search-field';
 import type { Locale } from '@/i18n/config';
 import { format } from '@/i18n/format';
 import { getMessages } from '@/i18n/get-messages';
+import { applyFilter, type FilterKey } from '@/modules/catalogue/domain/apply-filter';
 import { filterBooks } from '@/modules/catalogue/domain/filter-books';
-import { parseFilters } from '@/modules/catalogue/domain/parse-filters';
-import { getCatalogue } from '@/modules/catalogue/services/get-catalogue';
+import type { CatalogueBook, CatalogueFilters, Category } from '@/modules/catalogue/types';
 
-interface CatalogueResultsProps {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
+const QUERY_KEY: FilterKey = 'query';
+
+export interface CatalogueViewData {
+  books: readonly CatalogueBook[];
+  categories: readonly Category[];
+  tags: readonly string[];
   locale: Locale;
 }
 
-export async function CatalogueResults({ searchParams, locale }: CatalogueResultsProps) {
-  const filters = parseFilters(await searchParams);
+interface CatalogueViewProps extends CatalogueViewData {
+  basePath: string;
+  filters: CatalogueFilters;
+  onFiltersChange: (filters: CatalogueFilters) => void;
+}
 
+export function CatalogueView({
+  books,
+  categories,
+  tags,
+  locale,
+  basePath,
+  filters,
+  onFiltersChange,
+}: CatalogueViewProps) {
   const messages = getMessages(locale);
-  const { books, categories, tags } = await getCatalogue();
   const visible = filterBooks(books, filters);
-
-  const basePath = `/${locale}/catalogue`;
   const hasFilters = Object.keys(filters).length > 0;
+
+  const changeFilter = (key: FilterKey, value: string | undefined) => {
+    onFiltersChange(applyFilter(filters, key, value));
+  };
 
   return (
     <>
@@ -34,22 +51,22 @@ export async function CatalogueResults({ searchParams, locale }: CatalogueResult
 
       <div className="mb-8 max-w-xl">
         <SearchField
-          action={basePath}
           label={messages.filters.search}
           submitLabel={messages.filters.submit}
           placeholder={messages.filters.searchPlaceholder}
-          filters={filters}
+          query={filters.query ?? ''}
+          onSearch={(query) => changeFilter(QUERY_KEY, query.trim())}
         />
       </div>
 
       <div className="mb-12 border-edge border-y py-6">
         <CatalogueFilterBar
-          basePath={basePath}
           filters={filters}
           categories={categories}
           tags={tags}
           books={books}
           locale={locale}
+          onFilterChange={changeFilter}
         />
 
         {hasFilters && (

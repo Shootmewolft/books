@@ -1,47 +1,40 @@
-import Form from 'next/form';
+import type { FormEvent } from 'react';
 
 import { FILTER_PARAM_NAMES } from '@/modules/catalogue/constants/filter-param-names';
-import type { CatalogueFilters } from '@/modules/catalogue/types';
 
 interface SearchFieldProps {
-  action: string;
   placeholder: string;
   label: string;
   submitLabel: string;
-  filters: CatalogueFilters;
+  query: string;
+  onSearch: (query: string) => void;
 }
 
 export function SearchField({
-  action,
   placeholder,
   label,
   submitLabel,
-  filters,
+  query,
+  onSearch,
 }: SearchFieldProps) {
-  const preserved = Object.entries(filters).filter(
-    ([key, value]) => key !== 'query' && value !== undefined,
-  );
+  const submitSearch = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const submitted = new FormData(event.currentTarget).get(FILTER_PARAM_NAMES.query);
+    onSearch(typeof submitted === 'string' ? submitted : '');
+  };
 
   return (
-    <Form action={action} scroll={false} className="relative">
-      {preserved.map(([key, value]) => (
-        <input
-          key={key}
-          type="hidden"
-          name={FILTER_PARAM_NAMES[key as keyof CatalogueFilters]}
-          value={String(value)}
-        />
-      ))}
-
+    <form onSubmit={submitSearch} className="relative">
       <label htmlFor="catalogue-search" className="sr-only">
         {label}
       </label>
 
       <input
+        key={query}
         id="catalogue-search"
         type="search"
         name={FILTER_PARAM_NAMES.query}
-        defaultValue={filters.query ?? ''}
+        defaultValue={query}
         placeholder={placeholder}
         autoComplete="off"
         className="w-full rounded-card border border-edge bg-deep px-4 py-3 pr-24 text-paper placeholder:text-paper-faint focus:border-brass-dim focus:outline-none"
@@ -53,6 +46,6 @@ export function SearchField({
       >
         {submitLabel}
       </button>
-    </Form>
+    </form>
   );
 }
